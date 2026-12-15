@@ -1,0 +1,86 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables & secrets
+.env
+.env.local
+/config/desktop.local.json
+*.pem
+*.key
+
+# IDE & Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Output reports generated locally
+reports/MENTOR_REPORT_DRAFT*.md
+reports/draft_*.md
+!reports/.gitkeep
+temp/
+scratch/
+/data/*
+!/data/annotation_warehouse.db
+!powerbi/data/
+powerbi/*_backup.pbix
+
+# Power BI local caches
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+**/.pbi/unappliedChanges.json
+
+# Internal document authoring and render previews
+/outputs/demo_render/
+/outputs/build_demo_document.py
+/outputs/render_demo_preview.py
+~$*
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Local databases and runtime data
+*.db
+*.sqlite
+*.sqlite3
+
+# Personal and historical project records
+outputs/
+reports/
+sample_data/real_snapshot/
+
+# Archived Power BI prototypes and backups
+powerbi/01_archive_prototype_v1/
+powerbi/backups/

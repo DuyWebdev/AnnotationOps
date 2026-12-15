@@ -1,0 +1,66 @@
+{
+  "issues": [
+    {
+      "number": 1,
+      "title": "[DEMO] Vehicle partly occluded in deep shadows",
+      "state": "open",
+      "body": "CVAT task ID: 700\nCVAT job ID: 7001\nFrame index: 5\nSynthetic evidence for edge case investigation.",
+      "labels": [
+        {
+          "name": "ca-kho"
+        }
+      ],
+      "user": {
+        "login": "demo_annotator"
+      },
+      "html_url": "https://github.com/nolanminhdinh/auto-annotation-reporter/issues/1"
+    },
+    {
+      "number": 2,
+      "title": "[DEMO] How to label night headlight reflections on wet asphalt?",
+      "state": "open",
+      "body": "CVAT task ID: 700\nCVAT job ID: 7002\nFrame index: 105\nSynthetic evidence for edge case investigation.",
+      "labels": [
+        {
+          "name": "mentor-question"
+        }
+      ],
+      "user": {
+        "login": "demo_annotator"
+      },
+      "html_url": "https://github.com/nolanminhdinh/auto-annotation-reporter/issues/2"
+    },
+    {
+      "number": 3,
+      "title": "[DEMO] Camera 02 afternoon glare makes lanes invisible",
+      "state": "open",
+      "body": "CVAT task ID: 700\nCVAT job ID: 7003\nFrame index: 205\nSynthetic evidence for edge case investigation.",
+      "labels": [
+        {
+          "name": "blocker"
+        }
+      ],
+      "user": {
+        "login": "demo_annotator"
+      },
+      "html_url": "https://github.com/nolanminhdinh/auto-annotation-reporter/issues/3"
+    },
+    {
+      "number": 4,
+      "title": "[DEMO] Updated bounding box rule for objects touching image boundary",
+      "state": "open",
+      "body": "CVAT task ID: 700\nCVAT job ID: 7004\nFrame index: 305\nSynthetic evidence for edge case investigation.",
+      "labels": [
+        {
+          "name": "guideline-update"
+        }
+      ],
+      "user": {
+        "login": "demo_annotator"
+      },
+      "html_url": "https://github.com/nolanminhdinh/auto-annotation-reporter/issues/4"
+    }
+  ],
+  "labels": [],
+  "comments": []
+}
