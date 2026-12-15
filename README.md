@@ -1,107 +1,105 @@
 # AnnotationOps
 
-**A toolkit for collecting, processing, and reporting annotation-project data.**
+**AnnotationOps is a working codebase for collecting annotation-project data and preparing structured progress and quality reports.**
 
-Maintained by **DuyWebdev**.
+The repository brings together CVAT/GitHub integration code, data-processing modules, report generation, tests, automation examples, and Power BI materials. The codebase contains components from different development stages; consult the implementation-specific guides before assuming that every proposed workflow is available in the current branch.
 
-> **Project status:** This repository is an independently maintained working copy derived from
-> `nolanminhdinh/auto-annotation-reporter`. The source repository did not include a `LICENSE`
-> file when inspected. This documentation update does not grant permission to copy, modify,
-> publish, or relicense the original source code. Obtain written permission from the original
-> author or replace the inherited code with independently implemented modules before public
-> redistribution. See [PROJECT_ORIGIN.md](docs/PROJECT_ORIGIN.md).
+> [!IMPORTANT]
+> **Provenance and licensing:** This repository is a separately maintained working copy derived from [nolanminhdinh/auto-annotation-reporter](https://github.com/nolanminhdinh/auto-annotation-reporter). The upstream source did not include a license file when inspected. Public availability on GitHub does not grant permission to redistribute or relicense another author's code. Do not treat the maintainer label as a claim of authorship over inherited code. See [Project origin, attribution, and rights](docs/PROJECT_ORIGIN.md). Obtain written permission or replace inherited material with independently implemented work before public redistribution.
 
-## What this repository contains
+## At a glance
 
-The supplied codebase combines several areas:
+| Area | What is included |
+|---|---|
+| Data integration | CVAT and GitHub data-collection components |
+| Processing | Python modules for normalization and metrics |
+| Reporting | Structured JSON and Markdown report materials |
+| Analytics | SQLite and Power BI assets/documentation |
+| Quality | Tests, issue templates, and GitHub Actions workflow files |
+| Documentation | Architecture, integration, data-contract, and operating guides |
 
-- CVAT and GitHub data collection/integration.
-- Python processing and reporting modules.
-- SQLite-based data storage and analytics.
-- Power BI report assets and setup guides.
-- Automated checks and GitHub Actions workflows.
-- Technical documentation, sample data, and historical project reports.
+## Start here
 
-The repository contains both a newer reporting pipeline and older integration/Power BI
-materials. Do not assume every document describes the same execution path. Start with the
-actual entry points and verify the workflow on your machine before using it with production data.
+1. Read [Project origin and licensing notes](docs/PROJECT_ORIGIN.md).
+2. Review the [documentation index](docs/README.md).
+3. For the CVAT/GitHub integration path, follow the [integration guide](docs/03-integrations/README.md).
+4. Check the relevant module's requirements and tests before running a workflow.
 
-## Repository map
+### Prerequisites
+
+- Windows, macOS, or Linux
+- Python 3.10 or newer
+- Access credentials for the CVAT/GitHub resources you intend to read
+- Git for source control
+
+### Quick setup (Windows PowerShell)
+
+From the repository root:
+
+~~~powershell
+py -3 --version
+py -3 -m venv .venv
+.\\.venv\\Scripts\\python.exe -m pip install --upgrade pip
+~~~
+
+For the documented CVAT/GitHub CLI integration, install its runtime dependencies and prepare local configuration:
+
+~~~powershell
+.\\.venv\\Scripts\\python.exe -m pip install requests python-dotenv
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+~~~
+
+Edit .env locally with the values required by your environment. Never commit .env, access tokens, private exports, or production snapshots. Then follow the exact command and validation steps in [CVAT/GitHub integration](docs/03-integrations/README.md).
+
+> The repository contains multiple modules and historical workflows. Installing the integration dependencies above does not install every optional component in the repository. Review requirements.txt and the relevant guide before using other modules.
+
+## Repository layout
 
 | Path | Purpose |
 |---|---|
-| `src/` | Main application modules |
-| `metrics-etl-processors/` | Metrics processing package and tests |
-| `docs/` | Architecture, integration, and operating documentation |
-| `powerbi/` | Power BI assets and operating guides |
-| `tests/` | Automated tests |
-| `sample_data/` | Example and demo inputs |
-| `reports/` | Historical implementation and test reports |
-| `.github/workflows/` | GitHub Actions automation |
+| src/ | Application and integration source |
+| metrics-etl-processors/ | Metrics/ETL package and related tests |
+| tests/ | Automated tests |
+| docs/ | Technical and operational documentation |
+| powerbi/ | Power BI assets and guides |
+| assets/ | Diagrams and project visuals |
+| .github/ | Issue templates and workflow automation |
 
-## Quick start
+Some directories also contain historical reports, examples, and archived prototypes. Review the documentation and .gitignore before adding generated data or binary assets.
 
-The project targets Python 3.10 or newer. On Windows PowerShell:
+## Validation
 
-```powershell
-py -3 --version
-py -3 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-```
+Run the test suite relevant to the module you changed. For the root test directory:
 
-Then install the dependencies required by the workflow you intend to run. Check the relevant
-requirements file and the corresponding guide under `docs/` or `powerbi/`; the repository
-contains multiple workflows and not all of them use the same dependencies.
+~~~powershell
+.\\.venv\\Scripts\\python.exe -X utf8 -m unittest discover -s tests -v
+~~~
 
-Before running a live integration:
+This command is a starting point, not a statement that all tests currently pass. Record the Python version, command, and actual result when reporting validation. Do not publish a passing-test badge or test count without rerunning the tests on the commit being described.
 
-1. Copy `.env.example` to `.env` if the selected workflow requires environment variables.
-2. Add credentials locally; never paste tokens into issues, commits, or chat.
-3. Confirm that your CVAT account and GitHub token have the required read permissions.
-4. Use a test task/repository or an offline snapshot first.
-5. Review the generated manifest and output files before relying on the report.
+## Data and security guidelines
 
-## Run tests
+- Keep credentials in local environment variables or GitHub Actions Secrets.
+- Keep .env, database files, private CVAT exports, personal data, and generated snapshots out of commits unless their publication is explicitly authorized.
+- Use synthetic or sanitized examples in documentation and tests.
+- Review staged files before every commit; .gitignore does not remove files that are already tracked.
+- Do not paste tokens, private URLs, or unredacted logs into public issues.
 
-Use the test command documented for the module you are changing. For the root Python test
-suite, first inspect the repository's current test layout, then run:
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-```
-
-The result may differ from historical counts recorded in `reports/` and older documents.
-Only publish a test badge or claim a passing count after rerunning the suite in the current
-environment.
-
-## Configuration and data safety
-
-- Keep `.env`, API tokens, personal snapshots, and private exports out of Git.
-- Use synthetic or sanitized data in examples.
-- Do not commit CVAT annotations or private GitHub issue content without authorization.
-- Check `.gitignore` before staging files under `data/`, `reports/`, or local configuration paths.
-
-## Documentation guide
+## Documentation
 
 - [Documentation index](docs/README.md)
-- [Project origin and ownership notes](docs/PROJECT_ORIGIN.md)
-- [CVAT/GitHub integration notes](docs/03-integrations/README.md)
-- [Power BI guide](powerbi/README.md)
+- [System architecture](docs/01-architecture/SYSTEM_ARCHITECTURE.md)
+- [Workflows](docs/01-architecture/WORKFLOWS.md)
+- [Analytics specification](docs/02-data-and-analytics/PROJECT_ANALYTICS_SPEC.md)
+- [Report template specification](docs/02-data-and-analytics/REPORT_TEMPLATE_SPEC.md)
+- [CVAT/GitHub integration guide](docs/03-integrations/README.md)
+- [CVAT integration reference](docs/03-integrations/CVAT_INTEGRATION_GUIDE.md)
+- [Project origin and rights](docs/PROJECT_ORIGIN.md)
 
-## Maintainer workflow
+## Contributing
 
-1. Create a feature branch.
-2. Make a focused change.
-3. Run the relevant tests and validate the generated outputs.
-4. Update the relevant Markdown documentation.
-5. Open a pull request with a concise summary, test evidence, and any migration notes.
+Focused contributions are welcome where the contributor has the rights to submit the material. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a change. Keep pull requests small, document behavior changes, and include reproducible test evidence.
 
-## Credits and licensing
+## License and third-party materials
 
-The inherited implementation and historical documents originate from the upstream project
-identified in [PROJECT_ORIGIN.md](docs/PROJECT_ORIGIN.md). No license file was present in the
-provided archive. Do not add an MIT/Apache/GPL license or claim exclusive ownership of inherited
-code unless the rights holder has explicitly authorized that licensing and redistribution.
-
-For original modules written by this maintainer, add clear authorship and licensing terms only
-after confirming that the work does not incorporate code or assets whose terms prohibit it.
+No license is asserted for inherited source code or assets in this working copy. Do not add a repository-wide MIT, Apache-2.0, GPL, or other license unless the rights to every covered file have been established. See [Project origin](docs/PROJECT_ORIGIN.md) for the required attribution and permission checks.
