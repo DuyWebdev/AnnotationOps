@@ -1,44 +1,59 @@
 # Documentation
 
-This directory contains the technical documentation supplied with the project, organized by
-topic. Some documents are historical records from the upstream project and may describe older
-implementations, team assignments, test results, or local machine paths.
+This index is the entry point for the repository's technical and operational documentation.
 
-## Where to start
+> [!NOTE]
+> The repository includes material from different development stages. Some documents are inherited historical records and may contain older implementation descriptions, example identifiers, dates, metrics, or team-specific context. Verify a document against the current source before treating it as an implementation guarantee. See [Project origin](PROJECT_ORIGIN.md).
 
-| Goal | Read |
-|---|---|
-| Understand project structure and provenance | [Project origin](PROJECT_ORIGIN.md) |
-| Understand architecture | [System architecture](01-architecture/SYSTEM_ARCHITECTURE.md) |
-| Understand data and metrics | [Analytics specification](02-data-and-analytics/PROJECT_ANALYTICS_SPEC.md) |
-| Configure CVAT/GitHub integration | [Integration guide](03-integrations/README.md) |
-| Configure automation | [Deployment and workflow](04-devops-automation/DEPLOYMENT_AND_WORKFLOW.md) |
-| Understand tests | [Testing specification](06-testing/TESTING_SPECIFICATION_AND_REPORTS.md) |
-| Browse historical project reports | [`../reports/`](../reports/) |
+## Recommended reading order
 
-## Documentation status
+| Step | Goal | Document |
+|---:|---|---|
+| 1 | Understand provenance, attribution, and reuse constraints | [Project origin](PROJECT_ORIGIN.md) |
+| 2 | Understand the system's intended architecture | [System architecture](01-architecture/SYSTEM_ARCHITECTURE.md) |
+| 3 | Understand the documented workflows | [Workflow diagrams](01-architecture/WORKFLOWS.md) |
+| 4 | Run the documented CVAT/GitHub integration | [Integration guide](03-integrations/README.md) |
+| 5 | Understand the normalized output fields | [Data contract](03-integrations/DATA_CONTRACT.md) |
+| 6 | Review metrics and report design | [Analytics specification](02-data-and-analytics/PROJECT_ANALYTICS_SPEC.md) |
+| 7 | Review current known gaps and handoff notes | [Integration handoff](03-integrations/HANDOFF.md) |
 
-The supplied Markdown files have not all been revalidated against the current code. Treat
-historical dates, test counts, benchmark claims, task IDs, personal names, local paths, and
-acceptance statements as source-project records—not as claims about the current maintainer or
-the current state of this copy.
+## By topic
 
-When updating a document:
+### Architecture
 
-1. State the code version or commit it describes.
-2. Separate verified behavior from planned work.
-3. Include reproducible commands for test results.
-4. Replace machine-specific paths with repository-relative paths.
-5. Remove credentials and private dataset details.
-6. Keep upstream attribution where the content or implementation is inherited.
+- [System architecture](01-architecture/SYSTEM_ARCHITECTURE.md)
+- [Workflow diagrams](01-architecture/WORKFLOWS.md)
+- [Hybrid Power BI architecture](01-architecture/HYBRID_POWERBI_ARCHITECTURE.md)
 
-## Directory map
+### Data and analytics
 
-- `01-architecture/` — architecture and workflows.
-- `02-data-and-analytics/` — metrics, data models, and report specifications.
-- `03-integrations/` — CVAT and GitHub integration.
-- `04-devops-automation/` — deployment and scheduled workflows.
-- `05-project-management/` — historical planning and responsibility records.
-- `06-testing/` — test specifications and historical test reports.
-- `07-pitch-deck/` — presentation material.
-- `08-video-demo/` — demonstration script.
+- [Project analytics specification](02-data-and-analytics/PROJECT_ANALYTICS_SPEC.md)
+- [Metrics ETL technical documentation](02-data-and-analytics/METRICS_ETL_PROCESSORS_TECH_DOC.md)
+- [Report template specification](02-data-and-analytics/REPORT_TEMPLATE_SPEC.md)
+- [Mentor report sample](02-data-and-analytics/MENTOR_REPORT_SAMPLE.md)
+
+### Integrations
+
+- [CVAT/GitHub integration overview and setup](03-integrations/README.md)
+- [CVAT integration reference](03-integrations/CVAT_INTEGRATION_GUIDE.md)
+- [Data contract](03-integrations/DATA_CONTRACT.md)
+- [Handoff and known gaps](03-integrations/HANDOFF.md)
+
+### Operations and delivery
+
+- [Power BI documentation](../powerbi/README.md)
+- [Project workflows](01-architecture/WORKFLOWS.md)
+
+## Documentation quality rules
+
+When changing documentation:
+
+1. Identify the code path, module, or commit the document describes.
+2. Label features as implemented, partially implemented, or planned where that distinction matters.
+3. Separate observed behavior from design proposals and future work.
+4. Include commands that can be reproduced from a clean checkout.
+5. State prerequisites, required permissions, and expected outputs.
+6. Never include credentials, private snapshots, personal information, or unredacted production logs.
+7. Preserve attribution for inherited material and do not imply ownership of work you did not create.
+
+Historical documents should not be silently rewritten to make the current project appear more complete. Correct them with a dated clarification or keep them clearly marked as historical.
